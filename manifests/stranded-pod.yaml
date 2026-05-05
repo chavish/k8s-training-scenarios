@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stranded-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+  nodeSelector:
+    disktype: ssd # Sabotage: Unless you manually labeled your RKE2/Harvester nodes, this fails.

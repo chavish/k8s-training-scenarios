@@ -1,0 +1,23 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: training-web-pod
+  labels:
+    app: training-web # Correct label
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: training-service
+spec:
+  selector:
+    app: trainingweb # Sabotage: Missing the hyphen
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

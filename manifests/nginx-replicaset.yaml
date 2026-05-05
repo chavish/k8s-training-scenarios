@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: ReplicaSet 
+metadata:
+  name: nginx
+  labels:
+    env: test
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      role: webserver 
+  template:
+    metadata:
+      labels:
+        role: webserver 
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        imagePullPolicy: IfNotPresent
+      tolerations:
+      - key: "ericandre"
+        operator: "Equal"
+        value: "letmein"
+        effect: "NoSchedule"
